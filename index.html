@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Álbum Copa 2026 - Coleção</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        /* Esconder barra de rolagem horizontal mantendo a funcionalidade */
+
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+
+        .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .view-section { display: none; }
+
+        .view-section.active { display: block; }
+
+    </style>
+
+</head>
+
+<body class="bg-[#0f1424] text-slate-100 font-sans min-h-screen pb-28 select-none">
+
+
+
+    <header class="bg-[#161c32] p-4 sticky top-0 z-40 shadow-lg border-b border-slate-800">
+
+        <div class="max-w-md mx-auto flex justify-between items-center">
+
+            <div class="flex items-center gap-3">
+
+                <i class="fa-solid fa-bars text-xl text-slate-300"></i>
+
+                <div>
+
+                    <div class="flex items-center gap-2">
+
+                        <span class="text-sm font-bold flex items-center gap-1">🇧🇷 Copa-2026</span>
+
+                    </div>
+
+                    <span id="labelUserCode" class="text-[10px] text-slate-500 font-mono"># REQUISITANDO...</span>
+
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-3">
+
+                <i class="fa-solid fa-share-nodes text-slate-300 text-lg"></i>
+
+                <button id="btnSairApp" class="bg-amber-500 text-slate-950 font-black text-xs px-3 py-1.5 rounded-full shadow-sm hover:bg-amber-400">
+
+                    SAIR
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <div class="bg-[#161c32] border-b border-slate-800 text-sm">
+
+        <div class="max-w-md mx-auto flex justify-between px-4 py-2 font-bold text-slate-400">
+
+            <button class="text-yellow-400 border-b-2 border-yellow-400 pb-1 px-1">Coleção</button>
+
+            <button class="hover:text-slate-200 pb-1 px-1" onclick="alert('Funcionalidade em desenvolvimento!')">Scanner</button>
+
+            <button class="hover:text-slate-200 pb-1 px-1" onclick="ligarAba('abaTrocas')">Painel Trocas</button>
+
+            <button class="hover:text-slate-200 pb-1 px-1" onclick="alert('Funcionalidade em desenvolvimento!')">Colinha</button>
+
+        </div>
+
+    </div>
+
+
+
+    <main class="max-w-md mx-auto p-4 space-y-4">
+
+
+
+        <section id="abaAlbum" class="view-section active space-y-4">
+
+           
+
+            <div class="relative">
+
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-500 text-sm"></i>
+
+                <input type="text" id="inputBusca" placeholder="Buscar jogador ou número..." class="w-full bg-[#1e2640] rounded-full py-2.5 pl-11 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-yellow-500 text-slate-200">
+
+            </div>
+
+
+
+            <div class="flex gap-2 overflow-x-auto pb-1 scrollbar-none text-xs font-semibold">
+
+                <button id="filtro-todas" onclick="filtrarStatus('todas')" class="bg-indigo-600 text-white px-5 py-2 rounded-xl border border-indigo-500 shadow-sm transition-all whitespace-nowrap">✓ Todas</button>
+
+                <button id="filtro-tenho" onclick="filtrarStatus('tenho')" class="bg-[#1e2640] text-slate-300 px-5 py-2 rounded-xl border border-slate-700 hover:bg-slate-700 transition-all whitespace-nowrap">Tenho</button>
+
+                <button id="filtro-faltantes" onclick="filtrarStatus('faltantes')" class="bg-[#1e2640] text-slate-300 px-5 py-2 rounded-xl border border-slate-700 hover:bg-slate-700 transition-all whitespace-nowrap">Faltantes</button>
+
+                <button id="filtro-repetidas" onclick="filtrarStatus('repetidas')" class="bg-[#1e2640] text-slate-300 px-5 py-2 rounded-xl border border-slate-700 hover:bg-slate-700 transition-all whitespace-nowrap">Repetidas</button>
+
+            </div>
+
+
+
+            <div class="text-[11px] text-slate-400 font-medium px-1 flex justify-between items-center">
+
+                <span id="textoPorcentagem">0% · 0/0 · 0 repetidas</span>
+
+                <span class="text-slate-500"><i class="fa-solid fa-circle-info"></i> Toque = Adicionar | Dois Toques = Repetida</span>
+
+            </div>
+
+
+
+            <div id="containerCategoriasTimes" class="space-y-6">
+
+                </div>
+
+        </section>
+
+
+
+        <section id="abaTrocas" class="view-section space-y-4">
+
+            <div class="flex justify-between items-center">
+
+                <div>
+
+                    <h2 class="text-xl font-bold text-yellow-400">Mercado de Trocas</h2>
+
+                    <p class="text-xs text-slate-400">Ofertas publicadas no sistema</p>
+
+                </div>
+
+                <button id="btnModalTroca" class="bg-green-600 hover:bg-green-500 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1">
+
+                    <i class="fa-solid fa-plus"></i> Propor
+
+                </button>
+
+            </div>
+
+            <div id="containerListaTrocas" class="space-y-3"></div>
+
+        </section>
+
+
+
+    </main>
+
+
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-[#161c32] border-t border-slate-800 py-3 shadow-2xl z-40">
+
+        <div class="max-w-md mx-auto flex justify-around items-center">
+
+            <button onclick="ligarAba('abaAlbum')" id="navBtnAlbum" class="flex flex-col items-center gap-1 text-yellow-400 font-bold text-xs transition">
+
+                <i class="fa-solid fa-house text-xl"></i>
+
+                <span>Início</span>
+
+            </button>
+
+            <button onclick="ligarAba('abaAlbum')" id="navBtnAlbumSec" class="flex flex-col items-center gap-1 text-slate-400 text-xs transition">
+
+                <i class="fa-solid fa-book text-xl"></i>
+
+                <span>Álbum</span>
+
+            </button>
+
+            <button onclick="ligarAba('abaTrocas')" id="navBtnTrocas" class="flex flex-col items-center gap-1 text-slate-400 text-xs transition">
+
+                <i class="fa-solid fa-users text-xl"></i>
+
+                <span>Trocas</span>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <button id="btnSimularGanhoRapido" class="fixed bottom-20 right-6 md:right-[calc(50%-12rem)] bg-emerald-500 hover:bg-emerald-400 text-slate-950 p-4 rounded-full shadow-lg z-30 active:scale-95 transition-all text-lg font-bold flex items-center justify-center h-12 w-12">
+
+        <i class="fa-solid fa-plus"></i>
+
+    </button>
+
+
+
+    <div id="modalTroca" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+
+        <div class="bg-[#161c32] border border-slate-800 rounded-2xl w-full max-w-sm p-6 space-y-4">
+
+            <div class="flex justify-between items-center">
+
+                <h3 class="text-lg font-bold text-yellow-400">Propor Troca</h3>
+
+                <button id="btnFecharModal" class="text-slate-400 hover:text-slate-200"><i class="fa-solid fa-xmark text-lg"></i></button>
+
+            </div>
+
+            <form id="formPublicarTroca" class="space-y-3">
+
+                <div>
+
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Sua Repetida (Oferecida)</label>
+
+                    <select id="selectOferecida" required class="w-full bg-[#0f1424] border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-yellow-500 text-slate-100"></select>
+
+                </div>
+
+                <div>
+
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Quem você quer?</label>
+
+                    <select id="selectDesejada" required class="w-full bg-[#0f1424] border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-yellow-500 text-slate-100"></select>
+
+                </div>
+
+                <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black py-3 rounded-xl text-sm tracking-wider transition">
+
+                    PUBLICAR NA COLA
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="config.js"></script>
+
+    <script>
+
+        Auth.verificarProtecaoTela();
+
+
+
+        const usuario = Auth.obterUsuario();
+
+        const token = Auth.obterToken();
+
+        let filtroAtual = 'todas';
+
+        let cacheProdutos = [];
+
+        let cacheInventario = [];
+
+
+
+        document.getElementById('labelUserCode').innerText = `# ${usuario?.nome.toUpperCase().replace(/ /g, "_") || 'USER_ID'}`;
+
+        document.getElementById('btnSairApp').addEventListener('click', () => Auth.logout());
+
+
+
+        // Controle de Abas
+
+        function ligarAba(abaId) {
+
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+
+            document.getElementById(abaId).classList.add('active');
+
+
+
+            document.getElementById('navBtnAlbum').className = abaId === 'abaAlbum' ? "flex flex-col items-center gap-1 text-yellow-400 font-bold text-xs transition" : "flex flex-col items-center gap-1 text-slate-400 text-xs transition";
+
+            document.getElementById('navBtnTrocas').className = abaId === 'abaTrocas' ? "flex flex-col items-center gap-1 text-yellow-400 font-bold text-xs transition" : "flex flex-col items-center gap-1 text-slate-400 text-xs transition";
+
+
+
+            if(abaId === 'abaAlbum') carregarDadosGerais();
+
+            if(abaId === 'abaTrocas') carregarMercadoTrocas();
+
+        }
+
+
+
+        // Alterar botões de filtro (Todas, Tenho, Faltantes, Repetidas)
+
+        function filtrarStatus(status) {
+
+            filtroAtual = status;
+
+            const botoes = ['todas', 'tenho', 'faltantes', 'repetidas'];
+
+            botoes.forEach(b => {
+
+                const el = document.getElementById(`filtro-${b}`);
+
+                if(b === status) {
+
+                    el.className = "bg-indigo-600 text-white px-5 py-2 rounded-xl border border-indigo-500 shadow-sm transition-all whitespace-nowrap";
+
+                } else {
+
+                    el.className = "bg-[#1e2640] text-slate-300 px-5 py-2 rounded-xl border border-slate-700 hover:bg-slate-700 transition-all whitespace-nowrap";
+
+                }
+
+            });
+
+            renderizarAlbumEstruturado();
+
+        }
+
+
+
+        async function carregarDadosGerais() {
+
+            try {
+
+                const resProd = await fetch(`${API_URL}/produtos`, { headers: { 'Authorization': `Bearer ${token}` } });
+
+                cacheProdutos = await resProd.json();
+
+
+
+                const resInv = await fetch(`${API_URL}/meu-album`, { headers: { 'Authorization': `Bearer ${token}` } });
+
+                cacheInventario = await resInv.json();
+
+
+
+                renderizarAlbumEstruturado();
+
+                atualizarPainelTrocaSelects();
+
+            } catch (err) { console.error('Erro na carga dos dados:', err); }
+
+        }
+
+
+
+        function renderizarAlbumEstruturado() {
+
+            const container = document.getElementById('containerCategoriasTimes');
+
+            container.innerHTML = '';
+
+
+
+            // Mapeia quantidades do inventário
+
+            const mapaQtd = {};
+
+            let totalRepetidas = 0;
+
+            cacheInventario.forEach(i => {
+
+                if(i.produtos) {
+
+                    mapaQtd[i.produtos.id] = i.quantidade;
+
+                    if(i.quantidade > 1) totalRepetidas += (i.quantidade - 1);
+
+                }
+
+            });
+
+
+
+            // Agrupa produtos por Categorias (Times/Seleções)
+
+            const categoriasAgrupadas = {};
+
+            cacheProdutos.forEach(p => {
+
+                const nomeCat = p.categorias?.nome || 'Outros';
+
+                if (!categoriasAgrupadas[nomeCat]) {
+
+                    categoriasAgrupadas[nomeCat] = [];
+
+                }
+
+                categoriasAgrupadas[nomeCat].push(p);
+
+            });
+
+
+
+            let totalFigurinhasNoAlbum = cacheProdutos.length;
+
+            let totalQueEuTenho = Object.keys(mapaQtd).length;
+
+           
+
+            // Atualiza cabeçalho de progresso
+
+            const porc = totalFigurinhasNoAlbum > 0 ? Math.round((totalQueEuTenho / totalFigurinhasNoAlbum) * 100) : 0;
+
+            document.getElementById('textoPorcentagem').innerText = `${porc}% · ${totalQueEuTenho}/${totalFigurinhasNoAlbum} · ${totalRepetidas} repetidas`;
+
+
+
+            // Construção das seções visuais baseadas na imagem de referência
+
+            for (const [time, listaJogadores] of Object.entries(categoriasAgrupadas)) {
+
+               
+
+                // Contagem interna da seleção
+
+                const totalDaSelecao = listaJogadores.length;
+
+                const tenhoDaSelecao = listaJogadores.filter(p => (mapaQtd[p.id] || 0) > 0).length;
+
+
+
+                // Cria o bloco da seleção
+
+                const divSelecao = document.createElement('div');
+
+                divSelecao.className = "space-y-2";
+
+               
+
+                divSelecao.innerHTML = `
+
+                    <div class="flex justify-between items-center px-1 border-l-2 border-yellow-400 pl-2">
+
+                        <h3 class="text-sm font-bold text-slate-200 tracking-wide">${time}</h3>
+
+                        <span class="text-xs font-mono text-slate-400 bg-[#161c32] px-2 py-0.5 rounded-md">${tenhoDaSelecao}/${totalDaSelecao} <i class="fa-solid fa-chevron-up text-[9px] ml-1 text-slate-500"></i></span>
+
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2" id="grid-${time.replace(/ /g, '-') || 'default'}"></div>
+
+                `;
+
+
+
+                container.appendChild(divSelecao);
+
+                const gridTime = document.getElementById(`grid-${time.replace(/ /g, '-') || 'default'}`);
+
+
+
+                // Inserir os cards dos jogadores dentro da categoria
+
+                listaJogadores.forEach(p => {
+
+                    const qtd = mapaQtd[p.id] || 0;
+
+                   
+
+                    // Aplicação dos filtros dinâmicos
+
+                    if (filtroAtual === 'tenho' && qtd === 0) return;
+
+                    if (filtroAtual === 'faltantes' && qtd > 0) return;
+
+                    if (filtroAtual === 'repetidas' && qtd <= 1) return;
+
+
+
+                    const card = document.createElement('div');
+
+                   
+
+                    let clickTimer;
+
+card.addEventListener('click', () => {
+
+    clearTimeout(clickTimer);
+
+    clickTimer = setTimeout(() => {
+        alterarQuantidadeFigurinha(p.id, 1);
+    }, 180);
+
+});
+
+card.addEventListener('dblclick', (e) => {
+
+    e.preventDefault();
+
+    clearTimeout(clickTimer);
+
+    alterarQuantidadeFigurinha(p.id, 2);
+
+});
+
+
+
+                    // Estilização idêntica à imagem (Bordas arredondadas e área interna estilizada)
+
+                    card.className = `bg-white rounded-xl p-1.5 flex flex-col items-center justify-between min-h-[95px] shadow-md transition-all active:scale-95 cursor-pointer relative ${
+
+                        qtd > 0 ? 'opacity-100 ring-2 ring-yellow-400 text-slate-900' : 'opacity-20 text-slate-800'
+
+                    }`;
+
+
+
+                    // Se tiver foto_url cadastrada usa ela, caso contrário usa o avatar default
+
+                    const imagemJogador = p.foto_url ? `<img src="${p.foto_url}" class="w-9 h-9 object-cover rounded-full">` : `<div class="text-lg">👤</div>`;
+
+
+
+                    card.innerHTML = `
+
+                        <div class="text-center w-full bg-slate-100 rounded-t-lg py-0.5 border-b border-slate-200">
+
+                            <span class="text-[9px] font-black block text-slate-600 font-mono">Nº ${p.numero_figurinha || p.id}</span>
+
+                        </div>
+
+                       
+
+                        <div class="my-1 flex items-center justify-center">
+
+                            ${imagemJogador}
+
+                        </div>
+
+
+
+                        ${qtd > 1 ? `<span class="absolute -top-1 -right-1 bg-emerald-500 text-slate-950 font-black text-[9px] px-1.5 py-0.5 rounded-full shadow border border-white">+${qtd - 1}</span>` : ''}
+
+                       
+
+                        <div class="text-center w-full overflow-hidden">
+
+                            <p class="text-[9px] font-extrabold truncate uppercase text-slate-700 leading-tight">${p.nome.split(' ')[0]}</p>
+
+                            <span class="text-[7px] text-slate-400 block">${p.posicao}</span>
+
+                        </div>
+
+                    `;
+
+                    gridTime.appendChild(card);
+
+                });
+
+
+
+                // Se a seleção ficou vazia por causa de algum filtro aplicado, removemos o título dela
+
+                if(gridTime.children.length === 0) {
+
+                    divSelecao.remove();
+
+                }
+
+            }
+
+        }
+
+
+
+        // Função crucial: Altera dinamicamente as quantidades enviando comandos diretos para o backend
+async function alterarQuantidadeFigurinha(produtoId, tipoClique) {
+
+    // Atualização instantânea na tela
+    let item = cacheInventario.find(
+        i => i.produtos && i.produtos.id === produtoId
+    );
+
+    if (item) {
+        item.quantidade++;
+    } else {
+        const produto = cacheProdutos.find(p => p.id === produtoId);
+
+        cacheInventario.push({
+            quantidade: 1,
+            produtos: produto
+        });
+    }
+
+    renderizarAlbumEstruturado();
+    atualizarPainelTrocaSelects();
+
+    // Salva em segundo plano
+    try {
+        await fetch(`${API_URL}/meu-album/adicionar`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ produtoId })
+        });
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+
+        // Simular ganho rápido clicando no botão flutuante verde (Igual o app de referência)
+
+        document.getElementById('btnSimularGanhoRapido').addEventListener('click', async () => {
+
+            if(cacheProdutos.length === 0) return;
+
+            const sortear = cacheProdutos[Math.floor(Math.random() * cacheProdutos.length)];
+
+            await alterarQuantidadeFigurinha(sortear.id, 1);
+
+        });
+
+
+
+        // Configuração complementar de Trocas (Legado funcional mantido)
+
+        function atualizarPainelTrocaSelects() {
+
+            const selOferecida = document.getElementById('selectOferecida');
+
+            const selDesejada = document.getElementById('selectDesejada');
+
+            selOferecida.innerHTML = '<option value="">Selecione uma repetida...</option>';
+
+            selDesejada.innerHTML = '<option value="">Quem você quer?...</option>';
+
+
+
+            cacheInventario.forEach(i => {
+
+                if (i.quantidade > 1 && i.produtos) {
+
+                    selOferecida.innerHTML += `<option value="${i.produtos.id}">${i.produtos.nome} (${i.quantidade - 1} repetidas)</option>`;
+
+                }
+
+            });
+
+            cacheProdutos.forEach(p => {
+
+                selDesejada.innerHTML += `<option value="${p.id}">${p.nome} (${p.categorias?.nome || 'Time'})</option>`;
+
+            });
+
+        }
+
+
+
+        async function carregarMercadoTrocas() {
+
+            try {
+
+                const res = await fetch(`${API_URL}/trocas/mercado`, { headers: { 'Authorization': `Bearer ${token}` } });
+
+                const trocas = await res.json();
+
+                const container = document.getElementById('containerListaTrocas');
+
+                container.innerHTML = '';
+
+
+
+                if(trocas.length === 0) {
+
+                    container.innerHTML = '<p class="text-center text-sm text-slate-500 py-6">Nenhuma troca no mercado.</p>';
+
+                    return;
+
+                }
+
+
+
+                trocas.forEach(t => {
+
+                    const card = document.createElement('div');
+
+                    card.className = "bg-[#161c32] p-4 rounded-xl border border-slate-800 flex flex-col gap-2 shadow";
+
+                    card.innerHTML = `
+
+                        <div class="flex justify-between text-xs text-slate-400">
+
+                            <span>Dono: <strong class="text-slate-200">${t.usuarios?.nome}</strong></span>
+
+                            <span class="bg-yellow-500/20 text-yellow-400 font-bold px-2 py-0.5 rounded-full text-[10px]">${t.status}</span>
+
+                        </div>
+
+                        <div class="grid grid-cols-3 items-center text-center bg-[#0f1424] p-2 rounded-lg text-xs">
+
+                            <div><p class="text-green-400 font-bold text-[9px]">Oferece</p><p class="font-bold text-slate-200 truncate">${t.oferecido?.nome}</p></div>
+
+                            <div class="text-slate-600"><i class="fa-solid fa-right-left"></i></div>
+
+                            <div><p class="text-red-400 font-bold text-[9px]">Procura</p><p class="font-bold text-slate-200 truncate">${t.desejado?.nome}</p></div>
+
+                        </div>
+
+                    `;
+
+                    container.appendChild(card);
+
+                });
+
+            } catch(err) { console.error(err); }
+
+        }
+
+
+
+        const modal = document.getElementById('modalTroca');
+
+        document.getElementById('btnModalTroca').addEventListener('click', () => modal.classList.remove('hidden'));
+
+        document.getElementById('btnFecharModal').addEventListener('click', () => modal.classList.add('hidden'));
+
+
+
+        document.getElementById('formPublicarTroca').addEventListener('submit', async (e) => {
+
+            e.preventDefault();
+
+            try {
+
+                const res = await fetch(`${API_URL}/trocas/propor`, {
+
+                    method: 'POST',
+
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+
+                    body: JSON.stringify({
+
+                        produtoOferecidoId: document.getElementById('selectOferecida').value,
+
+                        produtoDesejadoId: document.getElementById('selectDesejada').value
+
+                    })
+
+                });
+
+                if(res.ok) {
+
+                    alert('Proposta lançada!');
+
+                    modal.classList.add('hidden');
+
+                    carregarMercadoTrocas();
+
+                }
+
+            } catch(err) { alert('Erro ao propor troca'); }
+
+        });
+
+
+
+        // Evento de Filtro de Busca por Texto Digitado
+
+        document.getElementById('inputBusca').addEventListener('input', (e) => {
+
+            const texto = e.target.value.toLowerCase();
+
+            renderizarAlbumEstruturado();
+
+            if(texto !== "") {
+
+                cacheProdutos.forEach(p => {
+
+                    if(!p.nome.toLowerCase().includes(texto) && !String(p.numero_figurinha).includes(texto)) {
+
+                        // Varre os cards escondendo o que não bater com a busca
+
+                        document.querySelectorAll(`[id^="grid-"] div`).forEach(el => {
+
+                            if(el.innerHTML.toLowerCase().includes(p.nome.toLowerCase().split(' ')[0])) {
+
+                                el.style.display = 'none';
+
+                            }
+
+                        });
+
+                    }
+
+                });
+
+            }
+
+        });
+
+
+
+        // Carregamento Primário
+
+        carregarDadosGerais();
+
+    </script>
+
+</body>
+
+</html>

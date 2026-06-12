@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa 2026 - Cadastro</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col justify-center p-4">
+
+    <main class="max-w-md w-full mx-auto bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl">
+        <div class="text-center mb-6">
+            <div class="text-4xl mb-2">🏅</div>
+            <h2 class="text-2xl font-bold text-yellow-400">Criar Conta</h2>
+            <p class="text-sm text-slate-400">Cadastre-se para começar sua coleção de produtos</p>
+        </div>
+
+        <form id="formCadastro" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Nome Completo</label>
+                <input type="text" id="cadNome" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-yellow-500 transition">
+            </div>
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">E-mail</label>
+                <input type="email" id="cadEmail" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-yellow-500 transition">
+            </div>
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Senha</label>
+                <input type="password" id="cadSenha" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-yellow-500 transition">
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-yellow-500 to-green-600 hover:from-yellow-400 hover:to-green-500 text-slate-950 font-black py-3 rounded-xl shadow-lg transition active:scale-95 mt-2">
+                CADASTRAR
+            </button>
+        </form>
+
+        <div class="text-center mt-6">
+            <a href="login.html" class="text-sm text-green-400 hover:underline font-semibold">
+                Já tem uma conta? Faça Login
+            </a>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script>
+        document.getElementById('formCadastro').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nome = document.getElementById('cadNome').value;
+            const email = document.getElementById('cadEmail').value;
+            const senha = document.getElementById('cadSenha').value;
+
+            try {
+                const res = await fetch(`${API_URL}/auth/registrar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, email, senha })
+                });
+
+                const dados = await res.json();
+                if (!res.ok) throw new Error(dados.error || 'Erro ao cadastrar');
+
+                alert('Cadastro realizado com sucesso na tabela do Supabase!');
+                window.location.href = 'login.html';
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+    </script>
+</body>
+</html>

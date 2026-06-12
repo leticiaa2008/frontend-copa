@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa 2026 - Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col justify-center p-4">
+
+    <main class="max-w-md w-full mx-auto bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl">
+        <div class="text-center mb-6">
+            <div class="text-4xl mb-2">🏆</div>
+            <h2 class="text-2xl font-bold text-yellow-400">Entrar no Álbum</h2>
+            <p class="text-sm text-slate-400">Acesse sua conta para ver suas figurinhas e trocas</p>
+        </div>
+
+        <form id="formLogin" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">E-mail</label>
+                <input type="email" id="loginEmail" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-yellow-500 transition">
+            </div>
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Senha</label>
+                <input type="password" id="loginSenha" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-yellow-500 transition">
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-yellow-500 to-green-600 hover:from-yellow-400 hover:to-green-500 text-slate-950 font-black py-3 rounded-xl shadow-lg transition active:scale-95 mt-2">
+                ENTRAR
+            </button>
+        </form>
+
+        <div class="text-center mt-6">
+            <a href="cadastro.html" class="text-sm text-green-400 hover:underline font-semibold">
+                Não tem conta? Cadastre-se aqui
+            </a>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script>
+        // Se já estiver logado, joga direto para o álbum
+        if (Auth.obterToken() && Auth.obterUsuario()) {
+            window.location.href = 'index.html';
+        }
+
+        document.getElementById('formLogin').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const senha = document.getElementById('loginSenha').value;
+
+            try {
+                const res = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                const dados = await res.json();
+                if (!res.ok) throw new Error(dados.error || 'Erro ao fazer login');
+
+                // Salva os dados na nossa classe utilitária do config.js
+                Auth.salvarSessao(dados.token, dados.usuario);
+                
+                alert('Login realizado com sucesso!');
+                window.location.href = 'index.html';
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+    </script>
+</body>
+</html>
